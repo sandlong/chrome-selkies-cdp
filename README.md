@@ -76,9 +76,6 @@ http://<host>:3002/<MCP_SECRET_PATH>/mcp
 
 How it works: Playwright MCP listens only on container loopback (`127.0.0.1:$MCP_INTERNAL_PORT`, default `8931`); it has no authentication of its own. A small gateway built into the image (`/usr/local/lib/mcp-gateway/gateway.mjs`, Node standard library only) listens on `$MCP_PORT` (default `3002`) and forwards only `/<MCP_SECRET_PATH>/...` to it, streaming responses unbuffered so Streamable HTTP works. Every other path gets a plain `404`. The web UI on `3000`/`3001` is served by upstream Selkies and is not involved, so publish `3002` separately (or route a tunnel hostname to it).
 
-> [!NOTE]
-> Earlier versions served MCP on the web UI ports by injecting a location into upstream's nginx. Upstream `linuxserver/chrome` removed nginx in December 2026 (Selkies now serves `3000`/`3001` itself), so the endpoint moved to its own port. Point your proxy or tunnel at `3002` instead of `3000`/`3001`; the secret path and client URL path are unchanged.
-
 > [!IMPORTANT]
 > **The secret path is the only credential.** There is no token, header check or OAuth.
 >
