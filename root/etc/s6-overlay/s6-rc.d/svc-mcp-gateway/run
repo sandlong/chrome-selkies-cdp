@@ -1,0 +1,18 @@
+#!/usr/bin/with-contenv bash
+# shellcheck shell=bash
+# Secret-path gateway for the optional MCP bridge. Listens on MCP_PORT
+# (default 3002) and forwards only /<MCP_SECRET_PATH>/... to Playwright MCP on
+# container loopback; everything else gets 404. The secret reaches node through
+# the environment, never the command line, so it does not show up in ps.
+
+MARKER_FILE=/run/mcp-bridge.enabled
+
+if [[ ! -f "$MARKER_FILE" ]]; then
+  # Disabled or misconfigured: idle instead of exiting so s6 does not respawn-loop.
+  exec sleep infinity
+fi
+
+exec s6-setuidgid abc env \
+  MCP_PORT="${MCP_PORT:-3002}" \
+  MCP_INTERNAL_PORT="${MCP_INTERNAL_PORT:-8931}" \
+  /usr/local/bin/node /usr/local/lib/mcp-gateway/gateway.mjs

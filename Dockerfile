@@ -41,4 +41,9 @@ RUN chmod +x \
     /etc/s6-overlay/s6-rc.d/init-restart-cron/run \
     /etc/s6-overlay/s6-rc.d/init-mcp-bridge/run \
     /etc/s6-overlay/s6-rc.d/svc-mcp-bridge/run \
+    /etc/s6-overlay/s6-rc.d/svc-mcp-gateway/run \
+ && /usr/local/bin/node --check /usr/local/lib/mcp-gateway/gateway.mjs \
  && /usr/local/bin/node /opt/playwright-mcp/node_modules/@playwright/mcp/cli.js --version
+
+# MCP secret-path gateway (only listens when ENABLE_MCP is on and valid).
+EXPOSE 3002

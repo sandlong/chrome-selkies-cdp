@@ -99,6 +99,26 @@ jobs:
             org.opencontainers.image.version=${{ steps.mcp.outputs.key }}
             io.github.sandlong.playwright-mcp.version=${{ steps.mcp.outputs.version }}
 
+      # Boot the amd64 image and check every service before anything is pushed,
+      # so an upstream change that breaks startup never reaches :latest.
+      - name: Build smoke-test image (amd64)
+        uses: docker/build-push-action@v6
+        if: steps.gate.outputs.should_build == 'true'
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          push: false
+          provenance: false
+          tags: chrome-selkies-cdp:smoke
+          build-args: |
+            PLAYWRIGHT_MCP_VERSION=${{ steps.mcp.outputs.version }}
+          cache-from: type=gha
+
+      - name: Smoke test
+        if: steps.gate.outputs.should_build == 'true'
+        run: bash .github/smoke-test.sh chrome-selkies-cdp:smoke
+
       - name: Build and push
         uses: docker/build-push-action@v6
         if: steps.gate.outputs.should_build == 'true'

@@ -4,6 +4,7 @@ services:
     container_name: chrome-selkies-cdp
     ports:
       - "3001:3001"   # Chrome web UI (HTTPS)
+      - "3002:3002"   # MCP secret-path gateway, only live when ENABLE_MCP=true
       - "9222:9222"   # CDP, only live when ENABLE_CDP=true
     environment:
       TZ: Asia/Singapore
@@ -11,7 +12,7 @@ services:
       PASSWORD: change-me
       ENABLE_CDP: "true"
       CDP_PORT: "9222"
-      # Remote MCP bridge at https://<host>:3001/<MCP_SECRET_PATH>/mcp
+      # Remote MCP bridge at http://<host>:3002/<MCP_SECRET_PATH>/mcp (put TLS in front)
       # ENABLE_MCP: "true"
       # MCP_SECRET_PATH: "generate-with-openssl-rand-hex-24"
       # Standard 5-field cron expression, evaluated in TZ. Requires restart policy below.
