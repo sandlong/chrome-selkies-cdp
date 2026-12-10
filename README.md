@@ -17,7 +17,7 @@ With every feature off, the container behaves like plain `linuxserver/chrome`.
 ghcr.io/sandlong/chrome-selkies-cdp:latest
 ```
 
-The image is rebuilt automatically whenever the upstream `linuxserver/chrome` image or `@playwright/mcp` publishes a new release. Every build also gets an immutable tag of the form `upstream-<digest>-mcp-<version>`.
+The image is rebuilt automatically whenever the upstream `linuxserver/chrome` image or `@playwright/mcp` publishes a new release. Every build also gets an immutable tag of the form `upstream-<digest>-mcp-<version>`. Before anything is pushed, CI boots the amd64 image and checks the web UI, CDP and the MCP gateway ([`.github/smoke-test.sh`](./.github/smoke-test.sh)); if an upstream change breaks startup, the build fails and `:latest` stays on the last good image.
 
 ## 1. Scheduled restart
 
